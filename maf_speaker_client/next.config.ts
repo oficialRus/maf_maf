@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  allowedDevOrigins: ["192.168.8.3"],
+  allowedDevOrigins: [
+    "192.168.8.3",
+    "https://www.oraculmarket.ru",
+    "https://oraculmarket.ru",
+  ],
   reactCompiler: true,
   async headers() {
     return [

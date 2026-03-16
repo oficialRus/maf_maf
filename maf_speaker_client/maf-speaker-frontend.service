@@ -1,0 +1,18 @@
+[Unit]
+Description=MAF Speaker Client (Next.js frontend)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/maf_maf/maf_speaker_client
+Environment=PORT=3000
+Environment=HOSTNAME=0.0.0.0
+# Загрузить .env.local если есть (для NEXT_PUBLIC_* уже в сборке)
+EnvironmentFile=-/root/maf_maf/maf_speaker_client/.env.local
+EnvironmentFile=-/root/maf_maf/maf_speaker_client/.env
+ExecStart=/root/.nvm/versions/node/v22.21.1/bin/node /root/maf_maf/maf_speaker_client/node_modules/.bin/next start
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

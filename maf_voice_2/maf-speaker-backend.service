@@ -1,0 +1,14 @@
+[Unit]
+Description=MAF Speaker Backend (WebSocket voice gateway)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/maf_maf/maf_voice_2
+EnvironmentFile=/root/maf_maf/maf_voice_2/backend/.env
+ExecStart=/root/maf_maf/maf_voice_2/backend/.venv/bin/python -m backend.main
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
